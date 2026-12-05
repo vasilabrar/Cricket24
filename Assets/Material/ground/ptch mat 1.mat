@@ -30,7 +30,6 @@ Material:
   - _ENVIRONMENTREFLECTIONS_OFF
   - _NORMALMAP
   - _OCCLUSIONMAP
-  - _PARALLAXMAP
   - _SPECULARHIGHLIGHTS_OFF
   - _SPECULAR_SETUP
   - _SURFACE_TYPE_TRANSPARENT
@@ -110,7 +109,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ParallaxMap:
-        m_Texture: {fileID: 2800000, guid: e729f43d67a4a4a89b28996fd248e20f, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Roughness:
@@ -139,7 +138,7 @@ Material:
     - _AlphaAdjust: 0.153
     - _AlphaClip: 0
     - _AlphaToMask: 0
-    - _Blend: 2
+    - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BlendOp: 0
     - _BumpScale: 1
@@ -150,8 +149,8 @@ Material:
     - _Cutoff: 1
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
-    - _DstBlend: 1
-    - _DstBlendAlpha: 1
+    - _DstBlend: 10
+    - _DstBlendAlpha: 10
     - _EdgeFade: 0.089
     - _EdgeFadeLR: 0.066
     - _EdgeFadeTB: 0.14
@@ -167,7 +166,7 @@ Material:
     - _MetallicValue: 0
     - _Mode: 3
     - _OcclusionStrength: 1
-    - _Parallax: 0.0558
+    - _Parallax: 0.005
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
@@ -187,8 +186,8 @@ Material:
     - _ZWrite: 0
     - _ZWriteControl: 0
     m_Colors:
-    - _BaseColor: {r: 0.31132078, g: 0.19530974, b: 0.30148065, a: 1}
-    - _Color: {r: 0.31132078, g: 0.19530974, b: 0.30148065, a: 1}
+    - _BaseColor: {r: 1, g: 0.88655376, b: 0.7971698, a: 0.34117648}
+    - _Color: {r: 1, g: 0.88655376, b: 0.7971698, a: 0.34117648}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Offset: {r: 0, g: 0, b: 0, a: 0}
     - _SpecColor: {r: 0, g: 0, b: 0, a: 1}
