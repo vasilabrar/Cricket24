@@ -11,8 +11,6 @@ public struct BowlingPoint
     public DeliveryLength length;
 }
 
-
-
 [ExecuteInEditMode]
 public class BowlingEngine : MonoBehaviour
 {
@@ -31,14 +29,19 @@ public class BowlingEngine : MonoBehaviour
     [HideInInspector] public Vector3 chosenPoint;
     public int deliveryIndex;
 
+    private CricketBall cricketBall;
+
     private void Awake()
     {
         instance = this;
+        if (ballRigidbody != null)
+            cricketBall = ballRigidbody.GetComponent<CricketBall>();
+
         if (deliveryPoints == null || deliveryPoints.Count == 0)
         {
             InitializePoints();
         }
-    }   
+    }
 
     public Vector3 DecidePoint(bool isDeathOvers)
     {
@@ -57,10 +60,10 @@ public class BowlingEngine : MonoBehaviour
     {
         if (!Application.isPlaying) return;
 
-        float speedMs = deliverySpeedKmh / 3.6f;
+        if (cricketBall == null && ballRigidbody != null)
+            cricketBall = ballRigidbody.GetComponent<CricketBall>();
 
-        // DO NOT overwrite chosenPoint here.
-        // chosenPoint = Gameplay.instance.pitchPoint; // <-- REMOVED
+        float speedMs = deliverySpeedKmh / 3.6f;
 
         Vector3 launchVelocity = CalculateVelocityForSpeed(chosenPoint, speedMs);
 
@@ -74,7 +77,11 @@ public class BowlingEngine : MonoBehaviour
 
         Debug.Log($"BOWLING LAUNCH | Configured: {deliverySpeedKmh:F1} km/h | Calculated velocity: {launchVelocity.magnitude * 3.6f:F1} km/h | Velocity vector: {launchVelocity}");
 
-        ballRigidbody.GetComponent<BallHit>()?.StartSpeedDebug();
+        // Notify FieldingCoordinator immediately so the Keeper tracks Full Tosses as well as pitched balls
+        if (cricketBall != null && FieldingCoordinator.Instance != null)
+        {
+            FieldingCoordinator.Instance.NotifyBallBowled(cricketBall);
+        }
     }
 
     [ContextMenu("Log Points for Script")]
@@ -94,24 +101,23 @@ public class BowlingEngine : MonoBehaviour
         Vector3 origin = ballReleasePoint.position;
         Vector3 toTarget = target - origin;
 
-        // Calculate time based on 3D distance and speed
         float distance = toTarget.magnitude;
         float time = distance / speed;
 
-        // X and Z components (Constant velocity)
         float vx = toTarget.x / time;
         float vz = toTarget.z / time;
 
-        // Y component (Accounting for gravity)
-        // Formula: y = v0y*t + 0.5*g*t^2  => v0y = (y - 0.5*g*t^2) / t
+        // Compensate slightly for air drag if Rigidbody has linearDamping > 0
+        float drag = ballRigidbody != null ? ballRigidbody.linearDamping : 0f;
+        float dragFactor = 1f + 0.5f * drag * time;
+
         float vy = (toTarget.y - (0.5f * Physics.gravity.y * time * time)) / time;
 
-        return new Vector3(vx, vy, vz);
+        return new Vector3(vx * dragFactor, vy, vz * dragFactor);
     }
 
     private BowlingPoint SelectTargetZoneRealistic(bool isDeathOvers)
     {
-        List<BowlingPoint> pool = new List<BowlingPoint>();
         float r = Random.value;
         DeliveryLength chosenLength;
 
@@ -128,79 +134,11 @@ public class BowlingEngine : MonoBehaviour
             else chosenLength = DeliveryLength.Short;
         }
 
-        pool = deliveryPoints.FindAll(p => p.length == chosenLength);
+        List<BowlingPoint> pool = deliveryPoints.FindAll(p => p.length == chosenLength);
         if (pool.Count == 0) pool = deliveryPoints;
 
-        //return pool[Random.Range(0, pool.Count)];
-        return deliveryPoints[Random.Range(0, deliveryPoints.Count)];
-        //return deliveryPoints[deliveryIndex];
+        return pool[Random.Range(0, pool.Count)];
     }
-
-    //[ContextMenu("Reset to Default Points")]
-    //public void InitializePoints()
-    //{
-    //    deliveryPoints.Clear();
-    //    //float groundY = 0.036f; // ball radius
-
-    //    //// YORKERS (just in front of stumps at Z = 8.1729)
-    //    //AddPoint("Toe-Crusher Straight", new Vector3(0.00f, groundY, 8.00f), DeliveryLength.Yorker);
-    //    //AddPoint("Off-Stump Blockhole", new Vector3(-0.104f, groundY, 7.80f), DeliveryLength.Yorker);
-    //    //AddPoint("Wide Yorker (Legal)", new Vector3(-0.76f, groundY, 7.60f), DeliveryLength.Yorker);
-
-    //    //// FULL (Z = 5.5 to 7.0)
-    //    //AddPoint("Full at Stumps", new Vector3(-0.14f, groundY, 6.80f), DeliveryLength.Full);
-    //    //AddPoint("Full Outside Off", new Vector3(-0.31f, groundY, 6.00f), DeliveryLength.Full);
-    //    //AddPoint("Driving Full Length", new Vector3(-0.42f, groundY, 5.50f), DeliveryLength.Full);
-
-    //    //// GOOD LENGTH (Z = 3.0 to 5.0)
-    //    //AddPoint("Top of Off", new Vector3(-0.28f, groundY, 4.50f), DeliveryLength.GoodLength);
-    //    //AddPoint("Fourth Stump Probe", new Vector3(-0.42f, groundY, 4.00f), DeliveryLength.GoodLength);
-    //    //AddPoint("Corridor Control", new Vector3(-0.55f, groundY, 3.50f), DeliveryLength.GoodLength);
-    //    //AddPoint("Into Pads Length", new Vector3(0.04f, groundY, 4.20f), DeliveryLength.GoodLength);
-
-    //    //// BACK OF A LENGTH (Z = 1.5 to 3.0)
-    //    //AddPoint("Heavy Back Length", new Vector3(-0.38f, groundY, 2.50f), DeliveryLength.BackOfLength);
-    //    //AddPoint("Rising Corridor Length", new Vector3(-0.57f, groundY, 2.00f), DeliveryLength.BackOfLength);
-    //    //AddPoint("Cramping Length", new Vector3(0.12f, groundY, 1.80f), DeliveryLength.BackOfLength);
-
-    //    //// SHORT (Z = 0 to -2.0)
-    //    //AddPoint("Head-High Bouncer", new Vector3(-0.42f, groundY, -0.50f), DeliveryLength.Short);
-    //    //AddPoint("Rib-Cage Bouncer", new Vector3(-0.34f, groundY, -1.00f), DeliveryLength.Short);
-    //    //AddPoint("Wide Surprise Bouncer", new Vector3(-0.84f, groundY, -1.80f), DeliveryLength.Short);
-    //    //AddPoint("Nasty Throat Ball", new Vector3(-0.39f, groundY, -1.20f), DeliveryLength.Short);
-
-    //    //// FULL TOSS (Y above ground, Z at stumps)
-    //    //AddPoint("Full Toss at Stumps", new Vector3(0.00f, 0.60f, 8.17f), DeliveryLength.FullToss);
-    //    //AddPoint("Full Toss Outside Off", new Vector3(-0.30f, 0.80f, 8.17f), DeliveryLength.FullToss);
-    //    float groundY = 0.001f;
-
-    //    // YORKERS
-    //    AddPoint("Toe-Crusher Straight", new Vector3(0.00f, groundY, 8.30f), DeliveryLength.Yorker);
-    //    AddPoint("Off-Stump Blockhole", new Vector3(-0.104f, groundY, 8.00f), DeliveryLength.Yorker);
-    //    AddPoint("Wide Yorker (Legal)", new Vector3(-0.76f, groundY, 7.80f), DeliveryLength.Yorker);
-
-    //    // FULL
-    //    AddPoint("Full at Stumps", new Vector3(-0.14f, groundY, 6.00f), DeliveryLength.Full);
-    //    AddPoint("Full Outside Off (4th stump)", new Vector3(-0.31f, groundY, 5.20f), DeliveryLength.Full);
-    //    AddPoint("Driving Full Length (5th stump)", new Vector3(-0.42f, groundY, 4.00f), DeliveryLength.Full);
-
-    //    // GOOD LENGTH
-    //    AddPoint("Top of Off", new Vector3(-0.28f, groundY, 2.70f), DeliveryLength.GoodLength);
-    //    AddPoint("Fourth Stump Probe", new Vector3(-0.42f, groundY, 2.30f), DeliveryLength.GoodLength);
-    //    AddPoint("Corridor Control", new Vector3(-0.55f, groundY, 2.00f), DeliveryLength.GoodLength);
-    //    AddPoint("Into Pads Length", new Vector3(0.04f, groundY, 2.50f), DeliveryLength.GoodLength);
-
-    //    // BACK OF A LENGTH
-    //    AddPoint("Heavy Back Length", new Vector3(-0.38f, groundY, 1.60f), DeliveryLength.BackOfLength);
-    //    AddPoint("Rising Corridor Length", new Vector3(-0.57f, groundY, 1.30f), DeliveryLength.BackOfLength);
-    //    AddPoint("Cramping Length", new Vector3(0.12f, groundY, 1.10f), DeliveryLength.BackOfLength);
-
-    //    // SHORT
-    //    AddPoint("Head-High Bouncer", new Vector3(-0.42f, groundY, -1.20f), DeliveryLength.Short);
-    //    AddPoint("Rib-Cage Bouncer", new Vector3(-0.34f, groundY, -2.00f), DeliveryLength.Short);
-    //    AddPoint("Wide Surprise Bouncer", new Vector3(-0.84f, groundY, -3.10f), DeliveryLength.Short);
-    //    AddPoint("Nasty Throat Ball", new Vector3(-0.39f, groundY, -2.40f), DeliveryLength.Short);
-    //}
 
     [ContextMenu("Reset to Default Points")]
     public void InitializePoints()
@@ -249,7 +187,6 @@ public class BowlingEngine : MonoBehaviour
             length = l
         });
     }
-
 
     public void UpdatePoint(int index, Vector3 newPos)
     {

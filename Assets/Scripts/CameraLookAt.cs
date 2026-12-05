@@ -11,14 +11,16 @@ public class CameraLookAt : MonoBehaviour
     [SerializeField] Vector2 activeCamSize;
 
     Camera cam;
+    private GameObject lastBallObj;
+    private CricketBall cachedBallScript;
+
+    public bool cover;
+    public float runUpTargetRotation, deliverTargetRotaion;
 
     private void OnEnable()
     {
         defRotation = transform.eulerAngles;
-        if (TryGetComponent<Camera>(out cam))
-        {
-            cam = GetComponent<Camera>();
-        }
+        TryGetComponent<Camera>(out cam);
     }
 
     void Start()
@@ -30,32 +32,46 @@ public class CameraLookAt : MonoBehaviour
             defFOV = cam.fieldOfView;
             activeCamSize = cam.sensorSize;
 
-            // Use Screen.height and camera aspect ratio instead of Screen.width
-            float screenAspect = (float)Screen.width / (float)Screen.height;
+            float screenAspect = (float)Screen.width / (float)Screen.height;
             float virtualScreenWidth = screenAspect * Screen.height;
 
-            // Use virtualScreenWidth instead of Screen.width directly
-            adjustedSensorX = activeCamSize.x / (virtualScreenWidth / refWidth);
-
+            adjustedSensorX = activeCamSize.x / (virtualScreenWidth / refWidth);
             cam.sensorSize = new Vector2(adjustedSensorX, activeCamSize.y);
         }
     }
 
-    public bool cover;
+    private CricketBall GetBallScript()
+    {
+        if (ball == null)
+        {
+            lastBallObj = null;
+            cachedBallScript = null;
+            return null;
+        }
+
+        if (ball != lastBallObj)
+        {
+            lastBallObj = ball;
+            cachedBallScript = ball.GetComponent<CricketBall>();
+        }
+
+        return cachedBallScript;
+    }
 
     void LateUpdate()
     {
         if (this.gameObject.name == "draw1")
         {
-            if (startingRunUp)
+            if (startingRunUp && cam != null)
             {
-                Debug.Log("drawr");
                 cam.fieldOfView = Mathf.SmoothDamp(cam.fieldOfView, 3.8f, ref dampFact, 1f);
             }
             return;
         }
-        //if (Gameplay.instance && Gameplay.instance.isGameOver) this.enabled=false;              
-        if (MainGame.instance.camIndex == 1)
+
+        CricketBall cBall = GetBallScript();
+
+        if (MainGame.instance != null && MainGame.instance.camIndex == 1)
         {
             if (startingRunUp)
             {
@@ -65,45 +81,31 @@ public class CameraLookAt : MonoBehaviour
             {
                 CamZoomIn();
             }
-            //if (ball && ball.GetComponent<BallHit>().cover && !ball.GetComponent<BallHit>().secondTouch)
-            //{
-            //    Debug.Log("cover");
-            //    cam.fieldOfView = Mathf.SmoothDamp(cam.fieldOfView, .7f, ref dampFact, .5f);
-            //    Vector3 dir = ball.transform.position - transform.position;
 
-            //    // vertical angle only
-            //    float targetPitch = Mathf.Atan2(dir.y, new Vector2(dir.x, dir.z).magnitude) * Mathf.Rad2Deg;
-
-            //    float smoothPitch = Mathf.LerpAngle( transform.eulerAngles.x, targetPitch, Time.deltaTime * 3f );
-
-            //    transform.eulerAngles = new Vector3( smoothPitch, transform.eulerAngles.y, transform.eulerAngles.z );
-            //}
-
-            if (ball && ball.GetComponent<BallHit>().cover && !ball.GetComponent<BallHit>().secondTouch)
+            if (cBall != null && cBall.cover && !cBall.WasHitByBat)
             {
-                //Debug.Log("cover");
                 cam.fieldOfView = Mathf.SmoothDamp(cam.fieldOfView, .7f, ref dampFact, .5f);
                 Vector3 direction = (ball.transform.position - transform.position).normalized;
-                Vector3 currentEuler = transform.eulerAngles; float targetPitch = Quaternion.LookRotation(direction, Vector3.right).eulerAngles.x;
-                float smoothPitch = Mathf.LerpAngle(currentEuler.x, targetPitch, Time.deltaTime * 3);
+                Vector3 currentEuler = transform.eulerAngles;
+                float targetPitch = Quaternion.LookRotation(direction, Vector3.right).eulerAngles.x;
+                float smoothPitch = Mathf.LerpAngle(currentEuler.x, targetPitch, Time.deltaTime * 3f);
                 transform.eulerAngles = new Vector3(smoothPitch, currentEuler.y, currentEuler.z);
             }
-
         }
 
-        if (ball)
+        if (ball != null && cBall != null)
         {
             currentDist = Vector3.Distance(transform.position, ball.transform.position);
 
-            if (MainGame.instance.camIndex == 1)
+            if (MainGame.instance != null && MainGame.instance.camIndex == 1)
             {
-                if (ball.GetComponent<BallHit>().secondTouch)
+                if (cBall.WasHitByBat)
                 {
-                    if (Vector3.Distance(transform.position, ball.transform.position) > distanceThreshold)
+                    if (currentDist > distanceThreshold)
                     {
                         cam.fieldOfView = Mathf.SmoothDamp(cam.fieldOfView, 7f, ref dampFact, 0.7f);
                     }
-                    else if (Vector3.Distance(transform.position, ball.transform.position) < 160)
+                    else if (currentDist < 160f)
                     {
                         cam.fieldOfView = Mathf.SmoothDamp(cam.fieldOfView, 7f, ref dampFact, 0.2f);
                     }
@@ -114,11 +116,9 @@ public class CameraLookAt : MonoBehaviour
                     LookAt();
                 }
             }
-
-            else if (MainGame.instance.camIndex == 3)
+            else if (MainGame.instance != null && MainGame.instance.camIndex == 3)
             {
                 transform.LookAt(ball.transform);
-
             }
             else
             {
@@ -127,20 +127,16 @@ public class CameraLookAt : MonoBehaviour
         }
     }
 
-    public float runUpTargetRotation, deliverTargetRotaion;
-
     public void CamRunUpAnim()
     {
         transform.localRotation = Quaternion.Euler(Mathf.Lerp(transform.eulerAngles.x, runUpTargetRotation, Time.deltaTime * .61f), 0, 0);
-        //transform.eulerAngles = new Vector3(Mathf.Lerp(transform.eulerAngles.x, runUpTargetRotation, Time.deltaTime * .61f), 0, 0);
-        cam.fieldOfView = Mathf.SmoothDamp(cam.fieldOfView, runUpTargetFov, ref dampFact, 3f);
+        if (cam) cam.fieldOfView = Mathf.SmoothDamp(cam.fieldOfView, runUpTargetFov, ref dampFact, 3f);
     }
 
     public void CamZoomIn()
     {
         transform.rotation = Quaternion.Euler(Mathf.Lerp(transform.eulerAngles.x, deliverTargetRotaion, Time.deltaTime * 1.8f), 0, 0);
-        //transform.eulerAngles = new Vector3(Mathf.Lerp(transform.eulerAngles.x, deliverTargetRotaion, Time.deltaTime * 1.8f), 0, 0);
-        cam.fieldOfView = Mathf.SmoothDamp(cam.fieldOfView, deliverTargetFov, ref dampFact, .25f);
+        if (cam) cam.fieldOfView = Mathf.SmoothDamp(cam.fieldOfView, deliverTargetFov, ref dampFact, .25f);
     }
 
     public void CamReset()
@@ -148,6 +144,8 @@ public class CameraLookAt : MonoBehaviour
         startingRunUp = false;
         readyToDeliver = false;
         ball = null;
+        lastBallObj = null;
+        cachedBallScript = null;
         transform.eulerAngles = defRotation;
         if (!cam) return;
         cam.fieldOfView = defFOV;
@@ -155,6 +153,7 @@ public class CameraLookAt : MonoBehaviour
 
     public void LookAt()
     {
-        cam.transform.LookAt(ball.transform);
+        if (cam && ball)
+            cam.transform.LookAt(ball.transform);
     }
 }

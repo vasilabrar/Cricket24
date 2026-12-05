@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 
-
 public class Gameplay : MonoBehaviour
 {
     public static Gameplay instance;
@@ -17,11 +16,10 @@ public class Gameplay : MonoBehaviour
     [SerializeField] Animator machineAnim;
     [SerializeField] List<float> launchSpeeds;
     [SerializeField] List<PitchPoints> pitchPoints;
-    [SerializeField] Bat batter;    
+    [SerializeField] Bat batter;
     public CameraLookAt broadcastCamComp, drawCam;
 
-
-    [SerializeField] Vector3 [] ballDeliverPoint;
+    [SerializeField] Vector3[] ballDeliverPoint;
     [SerializeField] int ballDeliverType;
 
     public float miRand, maRand, randomAngle;
@@ -32,37 +30,40 @@ public class Gameplay : MonoBehaviour
     private int ballsLaunched = 0, run;
 
     private Rigidbody rb;
+    private CricketBall cricketBall;
     public Camera sideCam;
 
     public bool isGameOver = false;
     public bool deliveryDead, opp, legalDelivery, readyToBowl;
 
+    public List<Vector3> deliveryPoints;
+    public float scc;
+    public Vector3 pitchPoint;
+    [SerializeField] bool randomBound;
+    public MeshRenderer pMap;
+
     private void Awake()
     {
         instance = this;
-        //bat.GetComponent<Rigidbody>().centerOfMass = batCenter.localPosition;
+        cricketBall = ball.GetComponent<CricketBall>();
+        rb = ball.GetComponent<Rigidbody>();
     }
-
-    public List<Vector3> deliveryPoints;
-
-
-    public float scc;
 
     void Start()
     {
         ballerTrueScale = bowler.transform.localScale;
-        //ShiftEnd();
-        //activeCams = FindObjectsOfType<CameraLookAt>();
         stadiumBounds = groundBounds.GetComponent<Renderer>().bounds;
         bowlerPalm = ball.transform.parent;
         ballOriginPoint = ball.transform.localPosition;
         ballScale = ball.transform.localScale;
+
+        if (FieldingCoordinator.Instance != null && cricketBall != null)
+        {
+            FieldingCoordinator.Instance.BindBall(cricketBall);
+        }
+
         StartCoroutine(LaunchBallsWithDelay());
     }
-
-    public Vector3 pitchPoint;
-
-    [SerializeField] bool randomBound;
 
     IEnumerator LaunchBallsWithDelay()
     {
@@ -71,38 +72,24 @@ public class Gameplay : MonoBehaviour
             yield return new WaitForSeconds(0.2f);
 
             deliveryDead = false;
+            legalDelivery = true; // Default legal unless camTrigger marks it wide
+
+            cricketBall.ResetBall();
 
             ball.transform.SetParent(bowlerPalm);
-
             ball.transform.localScale = ballScale;
-
-            //pitchPoint = randomBound == true ? GetRandomPointWithinBounds() : pitchPoints[ballDeliverType].points[Random.Range(0, 10)];
-
-            //pitchPoint = randomBound == true ? shareRand() : pitchPoints[ballDeliverType].points[Random.Range(0, 10)];
-
-            pitchPoint = BowlingEngine.instance.DecidePoint(false);
-
-            //Debug.Log("bound poss " + pitchPoint);
-
-            mark.transform.position = pitchPoint;
-
             ball.transform.localPosition = ballOriginPoint;
-
             ball.transform.rotation = Quaternion.Euler(-90, 0, 0);
 
-            Vector3 direction = (pitchPoint - ballLaunchPos).normalized;
-
-            float speed = 146.8f;
-
-            Vector3 force = direction * speed;
-
-            ball.GetComponent<BallHit>().stopTriggered = false;
+            pitchPoint = BowlingEngine.instance.DecidePoint(false);
+            mark.transform.position = pitchPoint;
 
             batter.batterAnim.SetTrigger("ToStance");
 
-            yield return new WaitForSeconds(7f);            
+            yield return new WaitForSeconds(7f);
 
             bowler.GetComponent<Animator>().enabled = true;
+            bowler.GetComponent<Animator>().SetBool("DeliveryComplete", false);
 
             if (ballDeliverType == 0 || ballDeliverType == 2)
             {
@@ -112,66 +99,53 @@ public class Gameplay : MonoBehaviour
             {
                 bowler.GetComponent<Animator>().Play("bowlAround");
             }
-            
-            //keeper.GetComponent<Animator>().SetTrigger("KeeperSteady");
-
-            //mark.transform.position = pitchPoint;
-
-            //mark.transform.position = BowlingEngine.instance.DecidePoint(false);
 
             yield return new WaitForSeconds(1f);
             broadcastCamComp.startingRunUp = true;
-            //drawCam.startingRunUp = true;
-            rb = ball.GetComponent<Rigidbody>();
+
             yield return new WaitForSeconds(.9f);
-            //drawCam.startingRunUp = false;
-            //drawCam.gameObject.SetActive(false);
             yield return new WaitUntil(() => readyToBowl);
+
             broadcastCamComp.startingRunUp = false;
-            
             broadcastCamComp.readyToDeliver = true;
-            ball.transform.SetParent(null,true);
 
-            rb.isKinematic = true;
             currentBall = ball.transform;
-            rb.isKinematic = false;
-            ball.SetActive(true);            
-
+            ball.SetActive(true);
             readyToBowl = false;
 
+            // Unparents ball, enables non-kinematic physics, and sets state to Bowled
+            cricketBall.OnBowledRelease();
+
+            // Apply bowling velocity/impulse
             BowlingEngine.instance.Release();
 
             broadcastCamComp.ball = ball;
 
             foreach (CameraLookAt cam in activeCams)
             {
-                if(!cam.enabled)
+                if (!cam.enabled)
                     cam.enabled = true;
-                cam.ball = ball;                
+                cam.ball = ball;
             }
 
             yield return new WaitForSeconds(.7f);
             yield return new WaitUntil(() => deliveryDead);
-            ball.GetComponent<BallHit>().cover = false;
+
+            cricketBall.cover = false;
             broadcastCamComp.readyToDeliver = false;
             bowler.GetComponent<Animator>().SetBool("DeliveryComplete", true);
-            yield return new WaitForSeconds(2);
 
-            yield return new WaitForSeconds(2f);
+            yield return new WaitForSeconds(4f);
 
-            if(!legalDelivery)
+            if (!legalDelivery && cricketBall.WasHitByBat)
             {
-                if(ball.GetComponent<BallHit>().secondTouch)
-                {
-                    legalDelivery = true;
-                }
+                legalDelivery = true;
             }
 
-            if(legalDelivery)
+            if (legalDelivery)
             {
                 ballsLaunched++;
             }
-
 
             if (ballsLaunched > 0 && ballsLaunched % 6 == 0)
             {
@@ -180,17 +154,22 @@ public class Gameplay : MonoBehaviour
                 //ShiftEnd();
             }
 
-            UpdateScoreBoard(ball.GetComponent<BallHit>());            
-            
+            UpdateScoreBoard(cricketBall);
+
             sideCam.depth = -2;
-            sideCam.enabled = false;            
-            FieldManager.ResetFielder.Invoke();
+            sideCam.enabled = false;
+
+            if (FieldingCoordinator.Instance != null)
+            {
+                FieldingCoordinator.Instance.ResetAllFielders();
+            }
+
             foreach (CameraLookAt cam in activeCams)
             {
                 cam.ball = null;
                 cam.CamReset();
             }
-            //drawCam.gameObject.SetActive(true);
+
             yield return new WaitForSeconds(.5f);
         }
     }
@@ -200,17 +179,15 @@ public class Gameplay : MonoBehaviour
         batter.batterAnim.Play("trigger");
     }
 
-
     void ShiftEnd()
     {
         bowler.GetComponent<Animator>().enabled = false;
-        //ballDeliverType = Random.Range(0, 3);
         ballLaunchPos = ballDeliverPoint[ballDeliverType];
         Vector3 nonStrikerPos = nonStrike.transform.position;
-        
+
         switch (ballDeliverType)
         {
-            case 0:                
+            case 0:
                 nonStrike.transform.position = new Vector3(nonStrikerPos.x, nonStrikerPos.y, 4.26f);
                 bowler.transform.localScale = ballerTrueScale;
                 bowler.transform.position = new Vector3(bowler.transform.position.x, bowler.transform.position.y, -4f);
@@ -224,7 +201,7 @@ public class Gameplay : MonoBehaviour
 
             case 2:
                 nonStrike.transform.position = new Vector3(nonStrikerPos.x, nonStrikerPos.y, 4.26f);
-                bowler.transform.localScale = new Vector3(ballerTrueScale.x * -1,ballerTrueScale.y, ballerTrueScale.z);
+                bowler.transform.localScale = new Vector3(ballerTrueScale.x * -1, ballerTrueScale.y, ballerTrueScale.z);
                 bowler.transform.position = new Vector3(bowler.transform.position.x, bowler.transform.position.y, -4f);
                 break;
 
@@ -234,139 +211,67 @@ public class Gameplay : MonoBehaviour
                 bowler.transform.position = new Vector3(bowler.transform.position.x, bowler.transform.position.y, 4.48f);
                 break;
         }
-        //bowler.GetComponent<Animator>().enabled = true;
     }
 
     Vector3 shareRand()
     {
-        int kd = Random.RandomRange(0, deliveryPoints.Count);
-        Debug.Log("index " +kd);
+        int kd = Random.Range(0, deliveryPoints.Count);
+        Debug.Log("index " + kd);
         return deliveryPoints[kd];
     }
 
-
-
     Vector3 GetRandomPointWithinBounds()
     {
-
-        Vector3 max =  pMap.bounds.max;
+        Vector3 max = pMap.bounds.max;
         Vector3 min = pMap.bounds.min;
 
-        float x = Random.Range(min.x,max.x);
+        float x = Random.Range(min.x, max.x);
         float z = Random.Range(min.z, max.z);
 
-        return (new Vector3(x, 0.01f, z));
+        return new Vector3(x, 0.01f, z);
     }
 
-
-    public MeshRenderer pMap;
-
-
-    void UpdateScoreBoard(BallHit ball)
+    void UpdateScoreBoard(CricketBall ballScript)
     {
-        Vector3 ballfinal = ball.transform.position;
-        if (ball.secondTouch)
-        {
-            switch (ball.lastHit)
-            {
-                case "Ground":
-                    if(ball.boundary)
-                    {
-                        run = 4;
-                    }
-                    break;
-                case "boundary":
-                    if (ball.groundShot)
-                        run = 4;
-                    else
-                        run = 6;
-                    break;
-                case "gallery":
-                    run = 6;
-                    break;
+        run = 0; // Reset run every ball so previous boundaries never carry over!
+        Vector3 ballFinal = ballScript.transform.position;
 
-                default:
-                    if (stadiumBounds.Contains(ballfinal))
-                        run = 0;
-                    else
-                        run = 6;
-                    break;
+        if (ballScript.WasHitByBat)
+        {
+            if (ballScript.IsBoundary)
+            {
+                run = ballScript.IsSix ? 6 : 4;
+            }
+            else if (!stadiumBounds.Contains(ballFinal))
+            {
+                run = ballScript.HasBouncedAfterHit ? 4 : 6;
+            }
+            else
+            {
+                run = 0; // Fielded inside the ground
             }
         }
         else
         {
             run = legalDelivery ? 0 : 1;
         }
-        string detail = legalDelivery ? run+"" : "wd";
-        Scorer.instance.UpdateScore(run, wickets, overs, ballsLaunched, detail);
-        StartCoroutine(ResetBall(ball.gameObject));
-    }    
 
-    IEnumerator ResetBall(GameObject ball)
-    {
-        transform.position = ballLaunchPos;
-        ball.GetComponent<BallHit>().Reset();
-        yield return new WaitForSeconds(1);
+        string detail = legalDelivery ? run.ToString() : "wd";
+        Scorer.instance.UpdateScore(run, wickets, overs, ballsLaunched, detail);
+        StartCoroutine(ResetBallRoutine(ballScript));
     }
 
-    #region Old
-    //void LaunchBall(float launchSpeed)
-    //{
-    //    float cc = xArr[Random.Range(0, 1)];
-    //    //GameObject newBall = Instantiate(Ball, new Vector3(42.7f, 1.61f, cc), Quaternion.Euler(-90, 0, 0));
-    //    GameObject newBall = Instantiate(Ball, ballLaunchPos, Quaternion.Euler(-90, 0, 0));
-    //    currentBall = newBall.transform;
-    //    newBall.GetComponent<Rigidbody>().isKinematic = false;
-    //    newBall.SetActive(true);
-    //    if (CameraLookAt.instance != null)
-    //    {
-    //        CameraLookAt.instance.ball = newBall;
-    //    }
-    //    rb = newBall.GetComponent<Rigidbody>();
-
-    //    if (rb != null && bails != null)
-    //    {
-    //        Vector3 initialPosition = newBall.transform.position;
-
-    //        randPitch = Random.Range(0, 20);
-    //        mark.transform.position = pitchPoints[randPitch];
-    //        Vector3 direction = (pitchPoints[randPitch] - initialPosition).normalized;
-
-    //        randomAngle = Random.Range(miRand, maRand);
-    //        Vector3 axis = Vector3.down;
-    //        Quaternion rotation = Quaternion.AngleAxis(randomAngle, axis);
-
-    //        Vector3 newDirection = rotation * direction;
-
-    //        Vector3 acDir = new Vector3(newDirection.x, newDirection.y, 0);
-
-    //        acDir = new Vector3(acDir.x, acDir.y + randomAngle, acDir.z);
-
-
-    //        rb.WakeUp();
-
-    //        //rb.AddForce(direction * (launchSpeed * speedMult), ForceMode.Impulse);
-
-    //        rb.AddForce(acDir * (launchSpeed * speedMult), ForceMode.Impulse);
-
-    //        Destroy(newBall, 2f);
-
-    //        //StartCoroutine(SetOFf(newBall));
-    //    }
-    //    else
-    //    {
-    //        Debug.LogError("Rigidbody component or Bails reference not found!");
-    //    }
-    //}
-    #endregion
+    IEnumerator ResetBallRoutine(CricketBall ballScript)
+    {
+        ballScript.ResetBall();
+        yield return new WaitForSeconds(1f);
+    }
 
     public void Out()
     {
         isGameOver = true;
         lostPanel.SetActive(true);
-        pauseBtn.SetActive(false);        
-        //crowdFx.Play();
-        //VibrationManager.instance.HapticVibration(MoreMountains.NiceVibrations.HapticTypes.Failure);
+        pauseBtn.SetActive(false);
     }
 
     IEnumerator SetOFf(GameObject gg)
@@ -374,7 +279,7 @@ public class Gameplay : MonoBehaviour
         yield return new WaitForSeconds(2f);
         gg.GetComponent<Rigidbody>().isKinematic = true;
         gg.SetActive(false);
-    }    
+    }
 
     public void PauseFn()
     {
@@ -387,7 +292,7 @@ public class Gameplay : MonoBehaviour
 
     public void Loft()
     {
-        loftOn = loftOn ? false : true;
+        loftOn = !loftOn;
         loftBtn.color = loftOn ? Color.blue : Color.white;
     }
 
@@ -402,7 +307,6 @@ public class Gameplay : MonoBehaviour
         Time.timeScale = 1;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-
 }
 
 [System.Serializable]

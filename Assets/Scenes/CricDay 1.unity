@@ -30758,7 +30758,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 1673769899}
 --- !u!136 &785271685
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -33578,7 +33577,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.28
   m_Height: 1.8
@@ -57132,8 +57131,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 585f5de7e8eb340debe3d0e1592c67ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fielders:
-  - {fileID: 1673769899}
+  outfielders:
   - {fileID: 3771247395907404029}
   - {fileID: 7715073465934594520}
   - {fileID: 942651782772767446}
@@ -57143,22 +57141,17 @@ MonoBehaviour:
   - {fileID: 234817721386214273}
   - {fileID: 5962027146794964714}
   - {fileID: 5972709624297147372}
-  bestFielders: []
-  tryingPickup: 0
-  ballWasAirBorne: 0
-  fieldingRange: 1.5
-  score: 0
-  ball: {fileID: 0}
-  marker: {fileID: 1936551969}
-  stumps: {fileID: 1921712183}
-  keeper: {fileID: 1673769899}
-  fielderReactionTime: 0.12
-  groundCollectionReach: 0.45
-  aerialMinHeightRatio: 0.3
-  aerialMaxHeightRatio: 1.15
-  aerialReachRatio: 0.15
-  groundFrictionMultiplier: 5
-  ignoreBounds: {fileID: 0}
+  wicketKeeper: {fileID: 1673769899}
+  keeperEndStumps: {fileID: 122284393}
+  bowlerEndStumps: {fileID: 675348486}
+  debugInterceptMarker: {fileID: 1936551969}
+  groundY: 0
+  fielderReactionDelay: 0.15
+  groundPickupReach: 0.75
+  aerialCatchReach: 0.85
+  maxCatchHeight: 2.3
+  keeperZoneRadius: 4
+  boundaryInnerMargin: 0.85
 --- !u!4 &1463366868
 Transform:
   m_ObjectHideFlags: 0
@@ -61427,7 +61420,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 1673769899}
 --- !u!136 &1576072390
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -63372,40 +63364,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 7
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.52
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 1
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 0}
-  fielderTargetMark: {fileID: 0}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 1673769902}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 4
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!114 &1673769900
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63941,20 +63906,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 1673769898}
   fbbik: {fileID: 1673769901}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 2
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 0}
-  stepDistance: 0.5
-  stepHeight: 0.2
-  stepSpeed: 180
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!1 &1676902699
 GameObject:
   m_ObjectHideFlags: 0
@@ -72955,31 +72916,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea6b93aa845d24305a07ed9d1223b204, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  secondTouch: 0
-  groundShot: 0
-  keeperReceive: 0
-  fielderReached: 0
-  boundary: 0
-  stopTriggered: 0
-  fieldedPlayer: {fileID: 0}
-  shootMarker: {fileID: 775803795}
-  stopper: {fileID: 0}
-  pitchPoint: {x: 0, y: 0, z: 0}
-  ballCatchPoint: {x: 0, y: 0, z: 0}
-  shotPoint: {x: 0, y: 0, z: 0}
-  shotForce: {x: 0, y: 0, z: 0}
   soundFx: {fileID: 1239201599}
   wicketFx: {fileID: 8300000, guid: 98a8c22d4860346d18baeec9b8a1f5ac, type: 3}
   shotFx: {fileID: 8300000, guid: 71f80e543d50a43c9a7484bfe281e43c, type: 3}
-  keeper: {fileID: 1673769899}
-  ballCollectionForward: 25
-  debugBowlingSpeed: 0
-  lastHit: 
-  keeperExit: 0
+  shotBounceDamping: 0.45
+  turfRollingFriction: 2.2
   cover: 0
-  keeperLayer:
-    serializedVersion: 2
-    m_Bits: 4096
 --- !u!135 &2054515091
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -75757,40 +75699,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 4
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.55
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 857475517630893050}
-  fielderTargetMark: {fileID: 9107258598030003185}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 4
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!4 &13690194459997074
 Transform:
   m_ObjectHideFlags: 0
@@ -75865,20 +75780,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 3591510715778576918}
   fbbik: {fileID: 8999570775962785067}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 727826401644053477}
-  stepDistance: 0.5
-  stepHeight: 0.2
-  stepSpeed: 180
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!4 &35834786679351049
 Transform:
   m_ObjectHideFlags: 0
@@ -75944,7 +75855,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 8543515172919341415}
 --- !u!4 &39828806179368606
 Transform:
   m_ObjectHideFlags: 0
@@ -77348,40 +77258,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 10
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.52
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 2824625878920883138}
-  fielderTargetMark: {fileID: 3634813751866998259}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 5
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!65 &239027143175838992
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -79087,20 +78970,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 7773959608206207322}
   fbbik: {fileID: 338560953725176664}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 8477582361443999836}
-  stepDistance: 0.5
-  stepHeight: 0.2
-  stepSpeed: 180
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!1 &411051003405766846
 GameObject:
   m_ObjectHideFlags: 0
@@ -80097,40 +79976,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 4
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.55
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 894115045832865695}
-  fielderTargetMark: {fileID: 8785870744459130772}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 4
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!4 &550311883885411039
 Transform:
   m_ObjectHideFlags: 0
@@ -80484,40 +80336,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 4
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.55
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 1
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 272882158696280346}
-  fielderTargetMark: {fileID: 8524292516314001681}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 4
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!1 &589800481082761275
 GameObject:
   m_ObjectHideFlags: 0
@@ -80742,7 +80567,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 5972709624297147372}
 --- !u!4 &632649186602981889
 Transform:
   m_ObjectHideFlags: 0
@@ -82587,20 +82411,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 5678544162238124168}
   fbbik: {fileID: 1588746218155783545}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 4512107603093028934}
-  stepDistance: 0.5
-  stepHeight: 0.2
-  stepSpeed: 180
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!1 &878579501783452062
 GameObject:
   m_ObjectHideFlags: 0
@@ -83639,40 +83459,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 10
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.52
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 7128248851897437982}
-  fielderTargetMark: {fileID: 3364698174314722870}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 5
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!4 &942976001699932418
 Transform:
   m_ObjectHideFlags: 0
@@ -83911,7 +83704,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 234817721386214273}
 --- !u!1 &995885608550466555
 GameObject:
   m_ObjectHideFlags: 0
@@ -86386,40 +86178,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 10
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.52
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 1
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 8811503431953449927}
-  fielderTargetMark: {fileID: 8964405900255780167}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 10
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!1 &1392261480288224984
 GameObject:
   m_ObjectHideFlags: 0
@@ -86495,40 +86260,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 4
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.55
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 1781916991570423632}
-  fielderTargetMark: {fileID: 7872153687337021275}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 4
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!4 &1402940603293855286
 Transform:
   m_ObjectHideFlags: 0
@@ -90809,40 +90547,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 4
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.55
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 1185166874346514742}
-  fielderTargetMark: {fileID: 7347527133774965053}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 4
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!4 &1999211685997815393
 Transform:
   m_ObjectHideFlags: 0
@@ -91896,20 +91607,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 849222599807856718}
   fbbik: {fileID: 888652184016161340}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 3566026677040222713}
-  stepDistance: 0.5
-  stepHeight: 0.2
-  stepSpeed: 180
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!4 &2168917669556507171
 Transform:
   m_ObjectHideFlags: 0
@@ -92232,7 +91939,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 3945508433127188884}
 --- !u!1 &2218260091898825597
 GameObject:
   m_ObjectHideFlags: 0
@@ -93293,7 +92999,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 1401667737032197758}
 --- !u!4 &2384242706699525714
 Transform:
   m_ObjectHideFlags: 0
@@ -93555,7 +93260,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 13299700649976532}
 --- !u!4 &2429335224216893233
 Transform:
   m_ObjectHideFlags: 0
@@ -95979,7 +95683,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 549885096364383921}
 --- !u!4 &2756266412126965012
 Transform:
   m_ObjectHideFlags: 0
@@ -96029,20 +95732,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 919596832350660432}
   fbbik: {fileID: 0}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 1185166874346514742}
-  stepDistance: 2.6
-  stepHeight: 0.2
-  stepSpeed: 20
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!4 &2763092028766276629
 Transform:
   m_ObjectHideFlags: 0
@@ -96166,7 +95865,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 942651782772767446}
 --- !u!1 &2802338234028456048
 GameObject:
   m_ObjectHideFlags: 0
@@ -96400,7 +96098,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 3373688489153031518}
 --- !u!1 &2832608211796318567
 GameObject:
   m_ObjectHideFlags: 0
@@ -96820,20 +96517,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 8017532693407394115}
   fbbik: {fileID: 8804421724007306198}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 2
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 8811503431953449927}
-  stepDistance: 0.5
-  stepHeight: 0.2
-  stepSpeed: 180
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!1 &2910115879815168538
 GameObject:
   m_ObjectHideFlags: 0
@@ -97527,7 +97220,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 576572429330389044}
 --- !u!1 &3000898887356773091
 GameObject:
   m_ObjectHideFlags: 0
@@ -97652,7 +97344,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 1998353103197061144}
 --- !u!4 &3027203667714748860
 Transform:
   m_ObjectHideFlags: 0
@@ -100528,20 +100219,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 291391043757646134}
   fbbik: {fileID: 0}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 1781916991570423632}
-  stepDistance: 2.6
-  stepHeight: 0.2
-  stepSpeed: 20
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!4 &3359788838691876017
 Transform:
   m_ObjectHideFlags: 0
@@ -100617,40 +100304,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 10
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.52
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 8477582361443999836}
-  fielderTargetMark: {fileID: 4876916988351236240}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 5
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!1 &3375567876306832208
 GameObject:
   m_ObjectHideFlags: 0
@@ -100679,7 +100339,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 1388752173417723405}
 --- !u!137 &3380163246856316269
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
@@ -101164,7 +100823,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 3373688489153031518}
 --- !u!4 &3455518978615104925
 Transform:
   m_ObjectHideFlags: 0
@@ -103196,7 +102854,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 13299700649976532}
 --- !u!1 &3625186778187697130
 GameObject:
   m_ObjectHideFlags: 0
@@ -103446,7 +103103,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 1401667737032197758}
 --- !u!1 &3678303838687399826
 GameObject:
   m_ObjectHideFlags: 0
@@ -103804,7 +103460,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 8543515172919341415}
 --- !u!4 &3756570521890898043
 Transform:
   m_ObjectHideFlags: 0
@@ -103897,40 +103552,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 10
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.52
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 4512107603093028934}
-  fielderTargetMark: {fileID: 4557936106630163427}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 5
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!4 &3773518518849166036
 Transform:
   m_ObjectHideFlags: 0
@@ -105039,7 +104667,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 549885096364383921}
 --- !u!1 &3877265524184192309
 GameObject:
   m_ObjectHideFlags: 0
@@ -105160,20 +104787,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 2267815768048287612}
   fbbik: {fileID: 0}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 272882158696280346}
-  stepDistance: 2.6
-  stepHeight: 0.2
-  stepSpeed: 20
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!4 &3886648961778293566
 Transform:
   m_ObjectHideFlags: 0
@@ -105512,40 +105135,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 10
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.52
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 4508403950625332326}
-  fielderTargetMark: {fileID: 226012110320092962}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 5
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!1 &3947672776016536322
 GameObject:
   m_ObjectHideFlags: 0
@@ -107375,7 +106971,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 7715073465934594520}
 --- !u!1 &4136841565545112967
 GameObject:
   m_ObjectHideFlags: 0
@@ -107833,7 +107428,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 1998353103197061144}
 --- !u!1 &4197423832828013850
 GameObject:
   m_ObjectHideFlags: 0
@@ -107862,20 +107456,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 1214026218255235577}
   fbbik: {fileID: 0}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 894115045832865695}
-  stepDistance: 2.6
-  stepHeight: 0.2
-  stepSpeed: 20
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!1 &4205414528112791007
 GameObject:
   m_ObjectHideFlags: 0
@@ -107936,7 +107526,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 576572429330389044}
 --- !u!136 &4210656927114350104
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -109195,20 +108784,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 1682028477237544348}
   fbbik: {fileID: 0}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 857475517630893050}
-  stepDistance: 2.6
-  stepHeight: 0.2
-  stepSpeed: 20
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!1 &4450881106201337080
 GameObject:
   m_ObjectHideFlags: 0
@@ -111278,7 +110863,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 8274740848958951649}
 --- !u!4 &4667328628327053251
 Transform:
   m_ObjectHideFlags: 0
@@ -112027,7 +111611,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 8257011644713619496}
 --- !u!1 &4687285705462502115
 GameObject:
   m_ObjectHideFlags: 0
@@ -112816,20 +112399,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 4743039166118635856}
   fbbik: {fileID: 4667689505881604411}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 2824625878920883138}
-  stepDistance: 0.5
-  stepHeight: 0.2
-  stepSpeed: 180
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!1 &4809056691275223497
 GameObject:
   m_ObjectHideFlags: 0
@@ -114420,7 +113999,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 1388752173417723405}
 --- !u!1 &4970141558845814083
 GameObject:
   m_ObjectHideFlags: 0
@@ -116521,7 +116099,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 7522639377182105541}
 --- !u!4 &5334710142221974926
 Transform:
   m_ObjectHideFlags: 0
@@ -116993,7 +116570,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 7679980907771539807}
 --- !u!4 &5408876331517563805
 Transform:
   m_ObjectHideFlags: 0
@@ -119507,20 +119083,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 7326594669982611369}
   fbbik: {fileID: 0}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 8727084943495887311}
-  stepDistance: 2.6
-  stepHeight: 0.2
-  stepSpeed: 20
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!4 &5712898388190348143
 Transform:
   m_ObjectHideFlags: 0
@@ -119686,20 +119258,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 7344895637179266912}
   fbbik: {fileID: 0}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 8745938965037381894}
-  stepDistance: 2.6
-  stepHeight: 0.2
-  stepSpeed: 20
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!4 &5732413060493059245
 Transform:
   m_ObjectHideFlags: 0
@@ -120342,20 +119910,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 1370433550372001214}
   fbbik: {fileID: 3490714170619793451}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 2595581805174936365}
-  stepDistance: 0.5
-  stepHeight: 0.2
-  stepSpeed: 180
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!1 &5828223973679544260
 GameObject:
   m_ObjectHideFlags: 0
@@ -120939,7 +120503,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 7715073465934594520}
 --- !u!1 &5907438952688169414
 GameObject:
   m_ObjectHideFlags: 0
@@ -121313,40 +120876,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 10
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.52
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 3566026677040222713}
-  fielderTargetMark: {fileID: 6448819076532983517}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 5
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!1 &5963797343084876825
 GameObject:
   m_ObjectHideFlags: 0
@@ -121593,40 +121129,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 10
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.52
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 2595581805174936365}
-  fielderTargetMark: {fileID: 4808379125695347394}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 5
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!4 &5974283539394404428
 Transform:
   m_ObjectHideFlags: 0
@@ -121687,7 +121196,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 8257011644713619496}
 --- !u!1 &5984715209443232453
 GameObject:
   m_ObjectHideFlags: 0
@@ -121835,7 +121343,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 8274740848958951649}
 --- !u!1 &6004277270754855142
 GameObject:
   m_ObjectHideFlags: 0
@@ -122237,40 +121744,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 4
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.55
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 6884359783512087437}
-  fielderTargetMark: {fileID: 3030657285210872710}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 4
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!4 &6075788998561940402
 Transform:
   m_ObjectHideFlags: 0
@@ -122773,20 +122253,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 9159560045741455501}
   fbbik: {fileID: 0}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 7182350635233818347}
-  stepDistance: 2.6
-  stepHeight: 0.2
-  stepSpeed: 20
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!1 &6164232924576634899
 GameObject:
   m_ObjectHideFlags: 0
@@ -124163,20 +123639,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 9073704380062537239}
   fbbik: {fileID: 0}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 7016001853588936817}
-  stepDistance: 2.6
-  stepHeight: 0.2
-  stepSpeed: 20
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!4 &6305079961883527482
 Transform:
   m_ObjectHideFlags: 0
@@ -124961,7 +124433,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 7679980907771539807}
 --- !u!4 &6410287252769210063
 Transform:
   m_ObjectHideFlags: 0
@@ -126056,7 +125527,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 7522639377182105541}
 --- !u!4 &6487418028328711746
 Transform:
   m_ObjectHideFlags: 0
@@ -126802,20 +126272,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 4536441460139931389}
   fbbik: {fileID: 4517638824156877813}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 1638720929875112916}
-  stepDistance: 0.5
-  stepHeight: 0.2
-  stepSpeed: 180
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!1 &6535916026561121971
 GameObject:
   m_ObjectHideFlags: 0
@@ -128688,7 +128154,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 5972709624297147372}
 --- !u!114 &6879476611931799093
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131580,7 +131045,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 5962027146794964714}
 --- !u!4 &7299167881756976299
 Transform:
   m_ObjectHideFlags: 0
@@ -132024,7 +131488,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 6071755885684634275}
 --- !u!1 &7363479243875767861
 GameObject:
   m_ObjectHideFlags: 0
@@ -132997,40 +132460,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 4
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.55
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 7182350635233818347}
-  fielderTargetMark: {fileID: 1597075655065941728}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 4
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!4 &7523236602211326450
 Transform:
   m_ObjectHideFlags: 0
@@ -133595,20 +133031,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 4844666157985633771}
   fbbik: {fileID: 0}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 6884359783512087437}
-  stepDistance: 2.6
-  stepHeight: 0.2
-  stepSpeed: 20
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!4 &7620053062080710446
 Transform:
   m_ObjectHideFlags: 0
@@ -133891,40 +133323,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 4
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.55
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 7016001853588936817}
-  fielderTargetMark: {fileID: 1502230312450398330}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 4
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!1 &7680664234459560615
 GameObject:
   m_ObjectHideFlags: 0
@@ -134220,40 +133625,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 10
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.52
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 1638720929875112916}
-  fielderTargetMark: {fileID: 6839629203858180732}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 5
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!1 &7716772007936086134
 GameObject:
   m_ObjectHideFlags: 0
@@ -136637,20 +136015,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 6452409734136094519}
   fbbik: {fileID: 6500531561399936624}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 7128248851897437982}
-  stepDistance: 0.5
-  stepHeight: 0.2
-  stepSpeed: 180
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!137 &7984992760988942006
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
@@ -136893,7 +136267,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 234817721386214273}
 --- !u!1 &8001692136143604824
 GameObject:
   m_ObjectHideFlags: 0
@@ -138013,7 +137386,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 3771247395907404029}
 --- !u!4 &8166171258839106015
 Transform:
   m_ObjectHideFlags: 0
@@ -138207,7 +137579,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 942651782772767446}
 --- !u!1 &8191638168422111147
 GameObject:
   m_ObjectHideFlags: 0
@@ -138553,40 +137924,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 4
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.55
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 8745938965037381894}
-  fielderTargetMark: {fileID: 926324422208682253}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 4
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!4 &8259068531894234346
 Transform:
   m_ObjectHideFlags: 0
@@ -138646,40 +137990,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 4
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.55
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 8727084943495887311}
-  fielderTargetMark: {fileID: 908024554586372548}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 4
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!4 &8274934723683429476
 Transform:
   m_ObjectHideFlags: 0
@@ -138708,7 +138025,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 3945508433127188884}
 --- !u!114 &8283016623696906746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138721,7 +138037,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 3771247395907404029}
 --- !u!4 &8283289896059023936
 Transform:
   m_ObjectHideFlags: 0
@@ -140394,7 +139709,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 6071755885684634275}
 --- !u!4 &8492729746977253221
 Transform:
   m_ObjectHideFlags: 0
@@ -140830,40 +140144,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02da525d320ca4893b06a0452efcf995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  runSpeed: 10
-  groundY: 0
-  distanceToTarget: 0
-  handReachDuration: 0.52
-  handReachRadius: 0.0038362
-  interceptionPoint: {x: 0, y: 0, z: 0}
-  isAerialInterception: 0
-  chaseMode: 0
-  isRightHanded: 1
-  throwable: 0
   isKeeper: 0
-  startedRun: 0
-  useAssignedTarget: 0
-  targetPosition: {x: 0, y: 0, z: 0}
-  rayTestObject: {fileID: 0}
-  ball: {fileID: 0}
-  throwingArm: {fileID: 727826401644053477}
-  fielderTargetMark: {fileID: 3975945550787082085}
-  animator: {fileID: 0}
-  fm: {fileID: 1463366867}
-  pickScript: {fileID: 0}
-  locomotion: {fileID: 0}
-  idleClip: {fileID: 0}
-  runningClip: {fileID: 0}
-  jumpClip: {fileID: 0}
-  crouchClip: {fileID: 0}
-  moveRightClip: {fileID: 0}
-  moveLeftClip: {fileID: 0}
-  diveRightClip: {fileID: 0}
-  diveLeftClip: {fileID: 0}
-  chasePickupClip: {fileID: 0}
-  pickUpClip: {fileID: 0}
-  throwClip: {fileID: 0}
-  kneelClip: {fileID: 0}
+  runSpeed: 5
+  keeperShuffleSpeed: 4.2
+  rotationSpeed: 10
+  collectionTriggerRadius: 0.95
+  throwingHandBone: {fileID: 0}
+  releaseThrowNow: 0
 --- !u!4 &8544003693748543808
 Transform:
   m_ObjectHideFlags: 0
@@ -145593,20 +144880,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a2d439a5ee2b4ac3b96205806cec68a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactionSystem: {fileID: 4737247441505984135}
   fbbik: {fileID: 3513372343386186084}
-  pickupObject: {fileID: 0}
-  keeperReachDuration: 0.38
-  lookAtSmoothSpeed: 5
-  lookAtIntensity: 0.8
-  holdDuration: 0
-  rightHandEffector: 6
-  leftHandEffector: 5
-  isTransitioning: 0
-  throwArm: {fileID: 4508403950625332326}
-  stepDistance: 0.5
-  stepHeight: 0.2
-  stepSpeed: 180
+  lookAtIK: {fileID: 0}
+  fielderReachDuration: 0.42
+  fielderGatherHoldDuration: 0.12
+  fielderRecoverDuration: 0.45
+  keeperReachDuration: 0.24
+  keeperGiveDuration: 0.12
+  keeperRecoverDuration: 0.35
+  keeperCatchFrontOffset: 0.55
+  handSpread: 0.08
 --- !u!114 &9073704380062537239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146248,7 +145531,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308b0400e00e64b3e825a6c70c3261bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fieldScript: {fileID: 5962027146794964714}
 --- !u!4 &9157932260744462769
 Transform:
   m_ObjectHideFlags: 0
